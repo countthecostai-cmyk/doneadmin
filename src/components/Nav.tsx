@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Mark } from "@/components/brand/Mark";
+import { Wordmark } from "@/components/brand/Wordmark";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/auth/actions";
 import type { Profile } from "@/lib/database.types";
@@ -35,8 +37,9 @@ export async function Nav() {
   return (
     <header className="border-b border-neutral-200 bg-white">
       <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
-        <Link href="/" className="text-lg font-bold tracking-tight text-neutral-900">
-          Done <span className="font-normal text-neutral-500">Admin</span>
+        <Link href="/" className="flex items-center gap-2" aria-label="Done Admin home">
+          <Mark variant="admin" className="h-8 w-8 shrink-0" />
+          <Wordmark variant="admin" className="text-[26px] leading-none" />
         </Link>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
           {user && profile?.is_admin && (
