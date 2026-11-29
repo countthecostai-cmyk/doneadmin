@@ -1,5 +1,9 @@
 # Done Admin
 
+Done is a **local services marketplace**: customers book nearby people
+(Doers) to do real-world jobs like moving help, cleaning, yard work, errands
+and pet care. It is not task-management or to-do software.
+
 The **internal admin dashboard** for the Done marketplace — one of three
 separate Next.js apps (Done = customer, Doer = worker, Done Admin =
 internal dashboard) that share ONE Supabase backend. User/Doer management
