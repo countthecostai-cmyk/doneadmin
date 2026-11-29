@@ -21,6 +21,8 @@ export default async function AdminAnalyticsPage() {
     { count: activeDoerCount },
     { count: totalDoerCount },
     { data: reviewRatings },
+    { data: plusMemberships },
+    { data: creditLedger },
   ] = await Promise.all([
     supabase.from("payments").select("amount_cents, task_id").eq("status", "succeeded"),
     supabase.from("tasks").select("status"),
@@ -28,6 +30,9 @@ export default async function AdminAnalyticsPage() {
     supabase.from("doer_profiles").select("user_id", { count: "exact", head: true }).eq("status", "approved"),
     supabase.from("doer_profiles").select("user_id", { count: "exact", head: true }),
     supabase.from("reviews").select("rating"),
+    // Done Plus (0016). Admins can read every row through RLS.
+    supabase.from("plus_memberships").select("status, current_period_end"),
+    supabase.from("plus_credit_ledger").select("kind, amount_cents"),
   ]);
 
   type PaymentAgg = { amount_cents: number; task_id: string };
@@ -40,16 +45,38 @@ export default async function AdminAnalyticsPage() {
   // against, so a plain second query + in-memory join is unambiguous.
   const paidTaskIds = payments.map((p) => p.task_id);
   let platformFeeCents = 0;
+  let serviceFeeCents = 0;
+  let creditAppliedCents = 0;
   let currency = "usd";
   if (paidTaskIds.length > 0) {
     const { data: paidTasks } = await supabase
       .from("tasks")
-      .select("platform_fee_cents, currency")
+      .select("platform_fee_cents, service_fee_cents, credit_applied_cents, currency")
       .in("id", paidTaskIds);
-    const taskFees = (paidTasks as { platform_fee_cents: number; currency: string }[] | null) ?? [];
+    const taskFees =
+      (paidTasks as
+        | {
+            platform_fee_cents: number;
+            service_fee_cents: number | null;
+            credit_applied_cents: number | null;
+            currency: string;
+          }[]
+        | null) ?? [];
     platformFeeCents = taskFees.reduce((sum, t) => sum + t.platform_fee_cents, 0);
+    serviceFeeCents = taskFees.reduce((sum, t) => sum + (t.service_fee_cents ?? 0), 0);
+    creditAppliedCents = taskFees.reduce((sum, t) => sum + (t.credit_applied_cents ?? 0), 0);
     currency = taskFees[0]?.currency ?? "usd";
   }
+
+  const now = Date.now();
+  const activePlusMembers = ((plusMemberships as { status: string; current_period_end: string | null }[] | null) ?? []).filter(
+    (m) =>
+      (m.status === "active" || m.status === "trialing") &&
+      (!m.current_period_end || new Date(m.current_period_end).getTime() > now)
+  ).length;
+  const creditEarnedCents = ((creditLedger as { kind: string; amount_cents: number }[] | null) ?? [])
+    .filter((row) => row.kind === "earned")
+    .reduce((sum, row) => sum + row.amount_cents, 0);
 
   const statusCounts = new Map<TaskStatus, number>();
   for (const row of (allTaskStatuses as { status: TaskStatus }[]) ?? []) {
@@ -88,6 +115,12 @@ export default async function AdminAnalyticsPage() {
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <Stat label="Platform fee revenue" value={formatCents(platformFeeCents, currency)} />
+        <Stat label="Service fee revenue" value={formatCents(serviceFeeCents, currency)} />
+        <Stat label="Done Plus members" value={String(activePlusMembers)} />
+        <Stat
+          label="Plus credit (earned / used)"
+          value={`${formatCents(creditEarnedCents, currency)} / ${formatCents(creditAppliedCents, currency)}`}
+        />
         <Stat label="Gross charged to Requesters" value={formatCents(grossRevenueCents, currency)} />
         <Stat label="Tasks fully paid out" value={String(payoutCompletedCount ?? 0)} />
         <Stat label="Total tasks (all time)" value={String(totalTasks)} />
