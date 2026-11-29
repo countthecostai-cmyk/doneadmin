@@ -7,7 +7,7 @@ import { SkipLink } from "@/components/SkipLink";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://admin.done.app";
 const title = "Done Admin";
 const description =
-  "Internal admin console for Done — a local on-demand task marketplace. Manage users, live jobs, disputes, payments, and platform settings.";
+  "Internal admin console for Done, a local services marketplace that connects customers with nearby Doers. Manage users, live jobs, disputes, payments, and platform settings.";
 
 const brandFont = Bricolage_Grotesque({
   subsets: ["latin"],
