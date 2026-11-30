@@ -54,10 +54,10 @@ export default async function AdminUserDetailPage({
         </Link>
       </div>
 
-      <div className="flex items-start justify-between rounded-lg border border-neutral-200 bg-white p-6">
+      <div className="flex items-start justify-between rounded-xl border border-neutral-200 bg-white p-6">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold text-neutral-900">{profile.full_name ?? "(no name)"}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">{profile.full_name ?? "(no name)"}</h1>
             {profile.is_admin && (
               <span className="rounded-full bg-neutral-900 px-2 py-0.5 text-[10px] font-medium text-white">
                 ADMIN
@@ -73,7 +73,7 @@ export default async function AdminUserDetailPage({
       </div>
 
       {doerProfile && (
-        <div className="rounded-lg border border-neutral-200 bg-white p-6">
+        <div className="rounded-xl border border-neutral-200 bg-white p-6">
           <h2 className="mb-3 text-sm font-semibold text-neutral-700">Doer profile</h2>
           <div className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
             <Stat label="Work status" value={doerProfile.status} />
@@ -110,7 +110,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 function TaskTable({ title, tasks }: { title: string; tasks: TaskWithType[] }) {
   return (
-    <div className="rounded-lg border border-neutral-200 bg-white p-6">
+    <div className="rounded-xl border border-neutral-200 bg-white p-6">
       <h2 className="mb-3 text-sm font-semibold text-neutral-700">{title}</h2>
       {tasks.length === 0 ? (
         <p className="text-sm text-neutral-500">None yet.</p>

@@ -5,26 +5,17 @@ import { SkeletonBar, SkeletonPage } from "@/components/Skeleton";
 export default function AdminDashboardLoading() {
   return (
     <SkeletonPage>
-      <div className="mx-auto max-w-6xl space-y-8 px-6 py-8">
+      <div className="mx-auto max-w-6xl space-y-8 px-5 py-6 md:px-10 md:py-10">
         <div>
           <SkeletonBar className="h-8 w-48" />
           <SkeletonBar className="mt-2 h-4 w-64" />
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3" aria-hidden="true">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" aria-hidden="true">
           {Array.from({ length: 7 }).map((_, i) => (
-            <div key={i} className="rounded-lg border border-neutral-200 bg-white p-4">
-              <SkeletonBar className="h-7 w-10" />
-              <SkeletonBar className="mt-2 h-3 w-24" />
-            </div>
-          ))}
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2" aria-hidden="true">
-          {Array.from({ length: 7 }).map((_, i) => (
-            <div key={i} className="rounded-lg border border-neutral-200 bg-white p-4">
-              <SkeletonBar className="h-4 w-32" />
-              <SkeletonBar className="mt-2 h-3 w-full" />
+            <div key={i} className="rounded-xl border border-neutral-200 bg-white p-5">
+              <SkeletonBar className="h-3 w-24" />
+              <SkeletonBar className="mt-4 h-8 w-12" />
             </div>
           ))}
         </div>

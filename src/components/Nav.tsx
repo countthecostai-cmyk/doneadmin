@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mark } from "@/components/brand/Mark";
 import { Wordmark } from "@/components/brand/Wordmark";
+import { NavLinks } from "@/components/NavLinks";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/auth/actions";
 import type { Profile } from "@/lib/database.types";
@@ -34,38 +35,53 @@ export async function Nav() {
     profile = data as Profile | null;
   }
 
-  return (
-    <header className="border-b border-neutral-200 bg-white">
-      <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
-        <Link href="/" className="flex items-center gap-2" aria-label="Done Admin home">
-          <Mark variant="admin" className="h-8 w-8 shrink-0" />
-          <Wordmark variant="admin" className="text-[26px] leading-none" />
-        </Link>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-          {user && profile?.is_admin && (
-            <>
-              {ADMIN_LINKS.map((link) => (
-                <Link key={link.href} href={link.href} className="text-neutral-600 hover:text-neutral-900">
-                  {link.label}
-                </Link>
-              ))}
-            </>
-          )}
-          {user ? (
+  const isAdmin = Boolean(user && profile?.is_admin);
+
+  if (!isAdmin) {
+    return (
+      <header className="border-b border-neutral-200 bg-white">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
+          <Link href="/" className="flex items-center gap-2" aria-label="Done Admin home">
+            <Mark variant="admin" className="h-8 w-8 shrink-0" />
+            <Wordmark variant="admin" className="text-[26px] leading-none" />
+          </Link>
+          {user && (
             <form action={signOut}>
-              <button className="rounded-lg border border-neutral-300 px-3 py-1.5 text-neutral-700 hover:bg-neutral-50">
+              <button className="rounded-lg px-3 py-1.5 text-sm font-medium text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900">
                 Sign out
               </button>
             </form>
-          ) : (
-            <>
-              <Link href="/sign-in" className="text-neutral-600 hover:text-neutral-900">
-                Sign in
-              </Link>
-            </>
           )}
-        </div>
+        </nav>
+      </header>
+    );
+  }
+
+  return (
+    <aside className="border-b border-neutral-200 bg-white md:sticky md:top-0 md:flex md:h-screen md:w-60 md:shrink-0 md:flex-col md:border-b-0 md:border-r">
+      <div className="flex items-center justify-between px-5 py-4 md:px-6 md:py-6">
+        <Link href="/dashboard" className="flex items-center gap-2" aria-label="Done Admin home">
+          <Mark variant="admin" className="h-8 w-8 shrink-0" />
+          <Wordmark variant="admin" className="text-[26px] leading-none" />
+        </Link>
+        <form action={signOut} className="md:hidden">
+          <button className="rounded-lg px-3 py-1.5 text-sm font-medium text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900">
+            Sign out
+          </button>
+        </form>
+      </div>
+      <nav aria-label="Admin sections" className="md:flex-1 md:overflow-y-auto">
+        <NavLinks links={ADMIN_LINKS} />
       </nav>
-    </header>
+      <div className="hidden border-t border-neutral-200 p-4 md:block">
+        <p className="truncate px-2 text-sm font-medium text-neutral-900">{profile?.full_name ?? "Admin"}</p>
+        <p className="truncate px-2 text-xs text-neutral-500">{user?.email}</p>
+        <form action={signOut} className="mt-3">
+          <button className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50">
+            Sign out
+          </button>
+        </form>
+      </div>
+    </aside>
   );
 }

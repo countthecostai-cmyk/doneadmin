@@ -70,7 +70,7 @@ function TransitionButton({ taskId, from, to }: { taskId: string; from: TaskStat
   }
 
   return (
-    <form action={formAction} className="w-full space-y-2 rounded-lg border border-neutral-200 bg-white p-3">
+    <form action={formAction} className="w-full space-y-2 rounded-xl border border-neutral-200 bg-white p-3">
       <p className="text-sm font-medium text-neutral-900">
         Move to &ldquo;{STATUS_LABELS[to]}&rdquo;?
       </p>
@@ -85,7 +85,7 @@ function TransitionButton({ taskId, from, to }: { taskId: string; from: TaskStat
         <button
           type="submit"
           disabled={pending}
-          className="rounded-lg bg-neutral-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-neutral-800 disabled:opacity-50"
+          className="rounded-lg bg-cobalt px-3 py-1.5 text-sm font-medium text-white hover:bg-cobalt-dark disabled:opacity-50"
         >
           {pending ? "Applying…" : "Confirm"}
         </button>

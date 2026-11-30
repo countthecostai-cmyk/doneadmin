@@ -39,13 +39,13 @@ export default async function AdminAuditLogPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-neutral-900">Audit log</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">Audit log</h1>
         <p className="mt-1 text-sm text-neutral-500">
           Every privileged admin action, most recent first. This log is append-only — nothing here can be edited
           or deleted, including by an admin.
         </p>
       </div>
-      <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-white">
+      <div className="overflow-x-auto rounded-xl border border-neutral-200 bg-white">
         <table className="min-w-full divide-y divide-neutral-200 text-sm">
           <thead>
             <tr>

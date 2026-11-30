@@ -109,7 +109,7 @@ export default async function AdminAnalyticsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold text-neutral-900">Revenue & marketplace analytics</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">Revenue & marketplace analytics</h1>
         <p className="mt-1 text-sm text-neutral-500">Computed live from payments, tasks, Doers, and reviews.</p>
       </div>
 
@@ -128,7 +128,7 @@ export default async function AdminAnalyticsPage() {
         <Stat label="Average rating" value={avgRating !== null ? `${avgRating.toFixed(2)} ★ (${ratings.length})` : "No reviews yet"} />
       </div>
 
-      <div className="rounded-lg border border-neutral-200 bg-white p-6">
+      <div className="rounded-xl border border-neutral-200 bg-white p-6">
         <h2 className="mb-4 text-sm font-semibold text-neutral-700">Tasks by status</h2>
         <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm sm:grid-cols-3">
           {statusOrder.map((s) => {
@@ -151,7 +151,7 @@ export default async function AdminAnalyticsPage() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-neutral-200 bg-white p-4">
+    <div className="rounded-xl border border-neutral-200 bg-white p-4">
       <p className="text-xl font-semibold text-neutral-900">{value}</p>
       <p className="mt-1 text-sm text-neutral-500">{label}</p>
     </div>

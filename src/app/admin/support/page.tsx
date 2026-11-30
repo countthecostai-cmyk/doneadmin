@@ -51,7 +51,7 @@ export default async function AdminSupportPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-neutral-900">Support</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">Support</h1>
         <p className="mt-1 text-sm text-neutral-500">
           Account, billing, safety, and app-bug reports from Requesters and Doers — separate from task-specific{" "}
           <Link href="/admin/disputes" className="underline">
@@ -67,7 +67,7 @@ export default async function AdminSupportPage({
             key={t.key}
             href={`/admin/support?tab=${t.key}`}
             className={`rounded-full px-3 py-1.5 text-sm font-medium ${
-              tab === t.key ? "bg-neutral-900 text-white" : "text-neutral-600 hover:bg-neutral-100"
+              tab === t.key ? "bg-cobalt-50 text-cobalt" : "text-neutral-600 hover:bg-neutral-100"
             }`}
           >
             {t.label}
@@ -75,7 +75,7 @@ export default async function AdminSupportPage({
         ))}
       </div>
 
-      <ul className="divide-y divide-neutral-100 overflow-hidden rounded-lg border border-neutral-200 bg-white">
+      <ul className="divide-y divide-neutral-100 overflow-hidden rounded-xl border border-neutral-200 bg-white">
         {tickets.length === 0 && <p className="p-4 text-sm text-neutral-500">No tickets here.</p>}
         {tickets.map((t) => (
           <li key={t.id}>
