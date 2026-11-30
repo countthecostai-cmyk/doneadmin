@@ -150,6 +150,8 @@ export interface Task {
   tip_cents: number;
   promo_code: string | null;
   discount_cents: number;
+  /** Customer service fee on top of price_cents (0016). 0 for Done Plus. */
+  service_fee_cents: number;
   currency: string;
   requires_photo_proof: boolean;
   completion_photo_url: string | null;
@@ -158,6 +160,28 @@ export interface Task {
   cancellation_reason: string | null;
   created_at: string;
   updated_at: string;
+  /** The customer's own offer for the task (0018). Null on legacy fixed-price tasks. */
+  offer_cents: number | null;
+  /** The counter-offer both sides agreed on, when the price came from one (0018). */
+  agreed_offer_id: string | null;
+}
+
+export type TaskOfferStatus = "pending" | "accepted" | "declined" | "countered" | "withdrawn" | "expired";
+
+/** One offer in a task's negotiation (0018). Read via the list_task_offers RPC. */
+export interface TaskOffer {
+  id: string;
+  task_id: string;
+  doer_id: string;
+  doer_name: string | null;
+  doer_rating_avg: number | null;
+  doer_rating_count: number | null;
+  from_role: "doer" | "customer";
+  amount_cents: number;
+  message: string | null;
+  status: TaskOfferStatus;
+  created_at: string;
+  responded_at: string | null;
 }
 
 export interface TaskStatusHistoryRow {

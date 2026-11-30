@@ -12,7 +12,7 @@ import { NewServiceAreaForm } from "@/app/admin/settings/NewServiceAreaForm";
 import { ServiceAreaEditor } from "@/app/admin/settings/ServiceAreaEditor";
 import { NewPromotionForm } from "@/app/admin/settings/NewPromotionForm";
 import { PromotionEditor } from "@/app/admin/settings/PromotionEditor";
-import { formatCents } from "@/lib/pricing";
+import { formatCents, minOfferCents } from "@/lib/pricing";
 import type { Category, TaskType, ServiceArea, Promotion } from "@/lib/database.types";
 
 export const dynamic = "force-dynamic";
@@ -105,9 +105,7 @@ export default async function AdminSettingsPage() {
                     {t.name} <span className="font-normal text-neutral-500">/{t.slug}</span>
                   </p>
                   <p className="text-sm text-neutral-500">
-                    {t.pricing_model} · base {formatCents(t.base_price_cents)} · min {formatCents(t.min_price_cents)}
-                    {t.price_per_unit_cents != null &&
-                      ` · ${formatCents(t.price_per_unit_cents)}/${t.unit_label ?? "unit"}`}
+                    Minimum offer {formatCents(minOfferCents(t))} · Done keeps 15% of the agreed price
                   </p>
                 </div>
                 <div className="flex items-center gap-2">

@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { AdminTaskActions } from "@/app/admin/tasks/[id]/AdminTaskActions";
 import { STATUS_LABELS, type TaskStatus } from "@/lib/task-state-machine";
 import { formatCents, formatChargeBreakdown } from "@/lib/pricing";
-import type { Message, Profile, Task, TaskStatusHistoryRow, TaskType } from "@/lib/database.types";
+import type { Message, Profile, Task, TaskOffer, TaskStatusHistoryRow, TaskType } from "@/lib/database.types";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +33,7 @@ export default async function AdminTaskDetailPage({ params }: { params: Promise<
   if (!taskData) notFound();
   const task = taskData as unknown as TaskRow;
 
-  const [{ data: history }, { data: messages }, { data: photoSigned }] = await Promise.all([
+  const [{ data: history }, { data: messages }, { data: photoSigned }, { data: offerRows }] = await Promise.all([
     supabase
       .from("task_status_history")
       .select("*")
@@ -47,7 +47,11 @@ export default async function AdminTaskDetailPage({ params }: { params: Promise<
     task.completion_photo_url
       ? supabase.storage.from("task-photos").createSignedUrl(task.completion_photo_url, 3600)
       : Promise.resolve({ data: null }),
+    task.offer_cents != null
+      ? supabase.rpc("list_task_offers", { p_task_id: id })
+      : Promise.resolve({ data: [] as TaskOffer[] }),
   ]);
+  const offers = (offerRows as TaskOffer[] | null) ?? [];
 
   const photoUrl = photoSigned?.signedUrl ?? null;
 
@@ -72,6 +76,10 @@ export default async function AdminTaskDetailPage({ params }: { params: Promise<
         <Field label="Price + tip">{formatChargeBreakdown(task.price_cents, task.tip_cents, task.currency)}</Field>
         <Field label="Platform fee">{formatCents(task.platform_fee_cents, task.currency)}</Field>
         <Field label="Doer payout">{formatCents(task.doer_payout_cents + task.tip_cents, task.currency)}</Field>
+        <Field label="Customer offer">
+          {task.offer_cents != null ? formatCents(task.offer_cents, task.currency) : "Fixed price (before offers)"}
+        </Field>
+        <Field label="Service fee">{formatCents(task.service_fee_cents, task.currency)}</Field>
         <Field label="Photo proof required">{task.requires_photo_proof ? "Yes" : "No"}</Field>
         <Field label="Requester">
           {task.requester ? (
@@ -105,6 +113,41 @@ export default async function AdminTaskDetailPage({ params }: { params: Promise<
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={photoUrl} alt="Completion proof" className="max-w-md rounded-lg border border-neutral-200" />
           {task.completion_note && <p className="mt-2 text-sm text-neutral-600">{task.completion_note}</p>}
+        </div>
+      )}
+
+      {offers.length > 0 && (
+        <div className="rounded-lg border border-neutral-200 bg-white p-6">
+          <h2 className="mb-3 text-sm font-semibold text-neutral-700">Offers and counter-offers</h2>
+          <table className="w-full text-left text-sm">
+            <thead className="text-xs text-neutral-500">
+              <tr>
+                <th className="py-1 font-medium">When</th>
+                <th className="py-1 font-medium">Doer</th>
+                <th className="py-1 font-medium">From</th>
+                <th className="py-1 font-medium">Amount</th>
+                <th className="py-1 font-medium">Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-neutral-100">
+              {offers.map((o) => (
+                <tr key={o.id} className={o.id === task.agreed_offer_id ? "bg-green-50" : undefined}>
+                  <td className="py-1.5 text-neutral-500">{new Date(o.created_at).toLocaleString()}</td>
+                  <td className="py-1.5">
+                    <Link href={`/admin/users/${o.doer_id}`} className="underline">
+                      {o.doer_name ?? o.doer_id}
+                    </Link>
+                  </td>
+                  <td className="py-1.5">{o.from_role === "doer" ? "Doer" : "Customer"}</td>
+                  <td className="py-1.5 font-medium">
+                    {formatCents(o.amount_cents, task.currency)}
+                    {o.message && <span className="block text-xs font-normal text-neutral-500">{o.message}</span>}
+                  </td>
+                  <td className="py-1.5">{o.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
 
