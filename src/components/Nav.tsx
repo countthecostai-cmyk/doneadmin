@@ -16,6 +16,7 @@ const ADMIN_LINKS: { href: string; label: string }[] = [
   { href: "/admin/analytics", label: "Analytics" },
   { href: "/admin/settings", label: "Settings" },
   { href: "/admin/audit-log", label: "Audit Log" },
+  { href: "/admin/vetting", label: "Vetting" },
 ];
 
 export async function Nav() {
