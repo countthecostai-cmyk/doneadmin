@@ -1,10 +1,11 @@
 import { createClient } from "@/lib/supabase/server";
 import { setDoerStatus } from "@/app/admin/doers/actions";
+import { doerTier, TIER_LABELS } from "@/lib/doer-tier";
 import type { DoerProfile, Profile } from "@/lib/database.types";
 
 export const dynamic = "force-dynamic";
 
-type Row = DoerProfile & { profiles: Pick<Profile, "full_name" | "id"> | null };
+type Row = DoerProfile & { profiles: Pick<Profile, "full_name" | "id"> | null; maskedCount?: number };
 
 export default async function AdminDoersPage() {
   const supabase = await createClient();
@@ -14,7 +15,19 @@ export default async function AdminDoersPage() {
     .select("*, profiles(id, full_name)")
     .order("applied_at", { ascending: true });
 
-  const rows = (data as Row[]) ?? [];
+  // Chat messages where a phone number, email or payment handle was hidden
+  // (0017): repeat offenders may be trying to take jobs off Done.
+  const { data: masked } = await supabase
+    .from("messages")
+    .select("sender_id")
+    .eq("contact_masked", true)
+    .limit(5000);
+  const maskedBySender = new Map<string, number>();
+  for (const m of (masked as { sender_id: string }[] | null) ?? []) {
+    maskedBySender.set(m.sender_id, (maskedBySender.get(m.sender_id) ?? 0) + 1);
+  }
+
+  const rows = ((data as Row[]) ?? []).map((r) => ({ ...r, maskedCount: maskedBySender.get(r.user_id) ?? 0 }));
   const pending = rows.filter((r) => r.status === "pending");
   const decided = rows.filter((r) => r.status !== "pending");
 
@@ -55,6 +68,19 @@ function ApplicationList({ rows, showActions }: { rows: Row[]; showActions: bool
             <p className="text-sm text-neutral-500">
               {row.bio || "No bio provided"} · status: {row.status}
             </p>
+            {row.status !== "pending" && (
+              <p className="mt-1 text-xs text-neutral-500">
+                {TIER_LABELS[doerTier(row.paid_jobs_count ?? 0, row.rating_avg != null ? Number(row.rating_avg) : null)]} ·{" "}
+                {row.paid_jobs_count ?? 0} paid job{(row.paid_jobs_count ?? 0) === 1 ? "" : "s"}
+                {row.rating_count > 0 && row.rating_avg != null && ` · ⭐ ${Number(row.rating_avg).toFixed(1)}`}
+                {(row.maskedCount ?? 0) > 0 && (
+                  <span className="text-red-600">
+                    {" "}
+                    · {row.maskedCount} chat message{row.maskedCount === 1 ? "" : "s"} with contact or payment details hidden
+                  </span>
+                )}
+              </p>
+            )}
           </div>
           {showActions ? (
             <div className="flex shrink-0 gap-2">
