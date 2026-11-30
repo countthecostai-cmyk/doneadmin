@@ -55,7 +55,7 @@ export default async function AdminSettingsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold text-neutral-900">Platform settings</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">Platform settings</h1>
         <p className="mt-1 text-sm text-neutral-500">
           Categories and task types are data, not code — adding a new one here is all it takes.
         </p>
@@ -66,7 +66,7 @@ export default async function AdminSettingsPage() {
           <h2 className="text-lg font-medium text-neutral-900">Categories</h2>
           <NewCategoryForm />
         </div>
-        <div className="divide-y divide-neutral-100 rounded-lg border border-neutral-200 bg-white">
+        <div className="divide-y divide-neutral-100 rounded-xl border border-neutral-200 bg-white">
           {categories.length === 0 && <p className="p-4 text-sm text-neutral-500">No categories yet.</p>}
           {categories.map((c) => (
             <div key={c.id} className="flex items-center justify-between p-4">
@@ -95,7 +95,7 @@ export default async function AdminSettingsPage() {
           <h2 className="text-lg font-medium text-neutral-900">Task types</h2>
           <NewTaskTypeForm categories={categories} />
         </div>
-        <div className="divide-y divide-neutral-100 rounded-lg border border-neutral-200 bg-white">
+        <div className="divide-y divide-neutral-100 rounded-xl border border-neutral-200 bg-white">
           {taskTypes.length === 0 && <p className="p-4 text-sm text-neutral-500">No task types yet.</p>}
           {taskTypes.map((t) => (
             <div key={t.id} className="p-4">
@@ -138,7 +138,7 @@ export default async function AdminSettingsPage() {
           </div>
           <NewServiceAreaForm />
         </div>
-        <div className="divide-y divide-neutral-100 rounded-lg border border-neutral-200 bg-white">
+        <div className="divide-y divide-neutral-100 rounded-xl border border-neutral-200 bg-white">
           {serviceAreas.length === 0 && (
             <p className="p-4 text-sm text-neutral-500">No service areas yet.</p>
           )}
@@ -180,7 +180,7 @@ export default async function AdminSettingsPage() {
           </div>
           <NewPromotionForm />
         </div>
-        <div className="divide-y divide-neutral-100 rounded-lg border border-neutral-200 bg-white">
+        <div className="divide-y divide-neutral-100 rounded-xl border border-neutral-200 bg-white">
           {promotions.length === 0 && <p className="p-4 text-sm text-neutral-500">No promotions yet.</p>}
           {promotions.map((p) => {
             const used = redemptionCounts[p.id] ?? 0;

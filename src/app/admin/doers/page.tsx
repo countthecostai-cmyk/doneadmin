@@ -21,20 +21,23 @@ export default async function AdminDoersPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold text-neutral-900">Doer applications</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">Doer applications</h1>
         <p className="mt-1 text-sm text-neutral-500">
           Approving a Doer here is what lets them see and claim tasks in the open pool.
         </p>
       </div>
 
       <section>
-        <h2 className="mb-3 text-sm font-semibold text-neutral-700">Pending review ({pending.length})</h2>
+        <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-neutral-900">
+          Waiting for review
+          <span className="rounded-full bg-cobalt-50 px-2 py-0.5 text-xs font-medium text-cobalt">{pending.length}</span>
+        </h2>
         <ApplicationList rows={pending} showActions />
       </section>
 
       {decided.length > 0 && (
         <section>
-          <h2 className="mb-3 text-sm font-semibold text-neutral-700">Decided</h2>
+          <h2 className="mb-3 text-sm font-semibold text-neutral-900">Already decided</h2>
           <ApplicationList rows={decided} showActions={false} />
         </section>
       )}
@@ -44,14 +47,22 @@ export default async function AdminDoersPage() {
 
 function ApplicationList({ rows, showActions }: { rows: Row[]; showActions: boolean }) {
   if (rows.length === 0) {
-    return <p className="rounded-lg border border-neutral-200 bg-white p-4 text-sm text-neutral-500">Nothing here.</p>;
+    return <p className="rounded-xl border border-dashed border-neutral-200 bg-white p-6 text-center text-sm text-neutral-500">No applications waiting.</p>;
   }
   return (
-    <ul className="divide-y divide-neutral-200 overflow-hidden rounded-lg border border-neutral-200 bg-white">
+    <ul className="divide-y divide-neutral-200 overflow-hidden rounded-xl border border-neutral-200 bg-white">
       {rows.map((row) => (
-        <li key={row.user_id} className="flex items-center justify-between gap-4 p-4">
-          <div>
-            <p className="font-medium text-neutral-900">{row.profiles?.full_name ?? row.user_id}</p>
+        <li key={row.user_id} className="flex items-center gap-4 p-4 sm:p-5">
+          <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-sm font-semibold text-neutral-600">
+            {(row.profiles?.full_name ?? "?").trim().charAt(0).toUpperCase()}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="font-medium text-neutral-900">
+              {row.profiles?.full_name ?? row.user_id}
+              <span className="ml-2 text-xs font-normal text-neutral-400">
+                Applied {new Date(row.applied_at).toLocaleDateString()}
+              </span>
+            </p>
             <p className="text-sm text-neutral-500">
               {row.bio || "No bio provided"} · status: {row.status}
             </p>
@@ -59,12 +70,12 @@ function ApplicationList({ rows, showActions }: { rows: Row[]; showActions: bool
           {showActions ? (
             <div className="flex shrink-0 gap-2">
               <form action={setDoerStatus.bind(null, row.user_id, "approved")}>
-                <button className="rounded-lg bg-green-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-green-700">
+                <button className="rounded-lg bg-cobalt px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-cobalt-dark">
                   Approve
                 </button>
               </form>
               <form action={setDoerStatus.bind(null, row.user_id, "rejected")}>
-                <button className="rounded-lg border border-neutral-300 px-3 py-1.5 text-sm font-medium text-neutral-700 hover:bg-neutral-50">
+                <button className="rounded-lg border border-neutral-200 px-4 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50">
                   Reject
                 </button>
               </form>

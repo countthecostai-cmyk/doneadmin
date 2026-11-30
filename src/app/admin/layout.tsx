@@ -31,5 +31,5 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     );
   }
 
-  return <div className="mx-auto max-w-6xl px-6 py-8">{children}</div>;
+  return <div className="mx-auto max-w-6xl px-5 py-6 md:px-10 md:py-10">{children}</div>;
 }

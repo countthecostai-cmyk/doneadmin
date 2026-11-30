@@ -65,11 +65,11 @@ export default async function AdminUsersPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-neutral-900">Users</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">Users</h1>
         <p className="mt-1 text-sm text-neutral-500">Requesters and Doers, joined from one profiles table.</p>
       </div>
 
-      <form className="flex flex-wrap items-end gap-3 rounded-lg border border-neutral-200 bg-white p-4">
+      <form className="flex flex-wrap items-end gap-3 rounded-xl border border-neutral-200 bg-white p-4">
         <Field label="Search by name">
           <input
             type="text"
@@ -97,7 +97,7 @@ export default async function AdminUsersPage({
             ))}
           </select>
         </Field>
-        <button className="rounded-lg bg-neutral-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-neutral-800">
+        <button className="rounded-lg bg-cobalt px-4 py-1.5 text-sm font-medium text-white hover:bg-cobalt-dark">
           Filter
         </button>
         {(role !== "all" || status !== "all" || q) && (
@@ -109,7 +109,7 @@ export default async function AdminUsersPage({
 
       {error && <p role="alert" className="text-sm text-red-600">Failed to load users: {error.message}</p>}
 
-      <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-white">
+      <div className="overflow-x-auto rounded-xl border border-neutral-200 bg-white">
         <table className="min-w-full divide-y divide-neutral-200 text-sm">
           <thead className="bg-neutral-50 text-left text-xs font-medium uppercase tracking-wide text-neutral-500">
             <tr>

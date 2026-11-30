@@ -30,7 +30,7 @@ export function SuspendControl({
         <p className="text-sm font-medium text-red-800">Account suspended</p>
         {suspendedReason && <p className="mt-1 text-sm text-red-700">{suspendedReason}</p>}
         <form action={reactivateAction} className="mt-3">
-          <button className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800">
+          <button className="rounded-lg bg-cobalt px-4 py-2 text-sm font-medium text-white hover:bg-cobalt-dark">
             Reactivate account
           </button>
         </form>
@@ -50,7 +50,7 @@ export function SuspendControl({
   }
 
   return (
-    <form action={formAction} className="space-y-2 rounded-lg border border-neutral-200 bg-white p-4">
+    <form action={formAction} className="space-y-2 rounded-xl border border-neutral-200 bg-white p-4">
       <label className="block text-xs font-medium text-neutral-600" htmlFor="reason">
         Reason (shown to the user)
       </label>

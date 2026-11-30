@@ -54,96 +54,86 @@ export default async function DashboardPage() {
       .in("status", ["open", "in_progress"]),
   ]);
 
-  const tiles = [
+  const tiles: { label: string; value: number; href: string; attention: "amber" | "red" | null }[] = [
     {
       label: "Active tasks",
       value: activeTasksCount.count ?? 0,
       href: "/admin/tasks",
-      tone: "border-neutral-200 bg-white",
+      attention: null,
     },
     {
       label: "Open disputes",
       value: openDisputesCount.count ?? 0,
       href: "/admin/disputes",
-      tone: (openDisputesCount.count ?? 0) > 0 ? "border-amber-200 bg-amber-50" : "border-neutral-200 bg-white",
+      attention: (openDisputesCount.count ?? 0) > 0 ? "amber" : null,
     },
     {
       label: "Pending Doer applications",
       value: pendingDoersCount.count ?? 0,
       href: "/admin/doers",
-      tone:
-        (pendingDoersCount.count ?? 0) > 0 ? "border-amber-200 bg-amber-50" : "border-neutral-200 bg-white",
+      attention: (pendingDoersCount.count ?? 0) > 0 ? "amber" : null,
     },
     {
       label: "Failed payments",
       value: failedPaymentsCount.count ?? 0,
       href: "/admin/payments",
-      tone: (failedPaymentsCount.count ?? 0) > 0 ? "border-red-200 bg-red-50" : "border-neutral-200 bg-white",
+      attention: (failedPaymentsCount.count ?? 0) > 0 ? "red" : null,
     },
     {
       label: "Failed payouts",
       value: failedPayoutsCount.count ?? 0,
       href: "/admin/payments",
-      tone: (failedPayoutsCount.count ?? 0) > 0 ? "border-red-200 bg-red-50" : "border-neutral-200 bg-white",
+      attention: (failedPayoutsCount.count ?? 0) > 0 ? "red" : null,
     },
     {
       label: "Total users",
       value: totalUsersCount.count ?? 0,
       href: "/admin/users",
-      tone: "border-neutral-200 bg-white",
+      attention: null,
     },
     {
       label: "Open support tickets",
       value: openSupportTicketsCount.count ?? 0,
       href: "/admin/support",
-      tone:
-        (openSupportTicketsCount.count ?? 0) > 0 ? "border-amber-200 bg-amber-50" : "border-neutral-200 bg-white",
+      attention: (openSupportTicketsCount.count ?? 0) > 0 ? "amber" : null,
     },
   ];
 
+  const needsYou = tiles.filter((t) => t.attention).length;
+
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-6xl space-y-8 px-5 py-6 md:px-10 md:py-10">
       <div>
-        <h1 className="text-2xl font-semibold text-neutral-900">
-          Hi {gate.profile.full_name?.split(" ")[0] ?? "there"} 👋
+        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">
+          Hi {gate.profile.full_name?.split(" ")[0] ?? "there"}
         </h1>
-        <p className="mt-1 text-sm text-neutral-500">Here&apos;s what needs attention right now.</p>
+        <p className="mt-1 text-sm text-neutral-500">
+          {needsYou > 0
+            ? `${needsYou} thing${needsYou === 1 ? "" : "s"} need${needsYou === 1 ? "s" : ""} your attention.`
+            : "All clear. Nothing needs your attention right now."}
+        </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {tiles.map((tile) => (
           <Link
             key={tile.label}
             href={tile.href}
-            className={`rounded-lg border p-4 transition hover:shadow-sm ${tile.tone}`}
+            className="group rounded-xl border border-neutral-200 bg-white p-5 transition hover:border-neutral-300 hover:shadow-sm"
           >
-            <p className="text-2xl font-semibold text-neutral-900">{tile.value}</p>
-            <p className="mt-1 text-sm text-neutral-500">{tile.label}</p>
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-sm text-neutral-500">{tile.label}</p>
+              {tile.attention && (
+                <span
+                  aria-label="Needs attention"
+                  className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${tile.attention === "red" ? "bg-red-500" : "bg-amber-400"}`}
+                />
+              )}
+            </div>
+            <p className="mt-3 text-3xl font-semibold tracking-tight text-neutral-900">{tile.value}</p>
           </Link>
         ))}
       </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <QuickLink href="/admin/tasks" title="Live jobs monitor" body="Watch every task in real time, filter by status, drill into the timeline." />
-        <QuickLink href="/admin/users" title="User management" body="Look up Requesters and Doers, suspend or reactivate accounts." />
-        <QuickLink href="/admin/disputes" title="Disputes" body="Resolve open disputes — release, refund, or cancel." />
-        <QuickLink href="/admin/support" title="Support" body="Account, billing, safety, and bug reports from Requesters and Doers." />
-        <QuickLink href="/admin/payments" title="Payments & payouts" body="Monitor transactions, and catch failed charges/transfers." />
-        <QuickLink href="/admin/analytics" title="Analytics" body="Platform revenue, task volume, and marketplace health." />
-        <QuickLink href="/admin/settings" title="Platform settings" body="Categories, task types, and pricing — no code change needed." />
-      </div>
     </div>
-  );
-}
-
-function QuickLink({ href, title, body }: { href: string; title: string; body: string }) {
-  return (
-    <Link
-      href={href}
-      className="rounded-lg border border-neutral-200 bg-white p-4 transition hover:border-neutral-300 hover:shadow-sm"
-    >
-      <p className="font-medium text-neutral-900">{title}</p>
-      <p className="mt-1 text-sm text-neutral-500">{body}</p>
-    </Link>
   );
 }

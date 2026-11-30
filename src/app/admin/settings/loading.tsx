@@ -5,7 +5,7 @@ export default function SettingsLoading() {
     <div className="space-y-8" role="status" aria-live="polite" aria-busy="true">
       <span className="sr-only">Loading…</span>
       <div>
-        <h1 className="text-2xl font-semibold text-neutral-900">Platform settings</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">Platform settings</h1>
         <p className="mt-1 text-sm text-neutral-500">
           Categories and task types are data, not code — adding a new one here is all it takes.
         </p>

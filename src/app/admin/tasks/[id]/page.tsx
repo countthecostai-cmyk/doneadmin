@@ -61,9 +61,9 @@ export default async function AdminTaskDetailPage({ params }: { params: Promise<
         ← Live jobs
       </Link>
 
-      <div className="flex items-start justify-between rounded-lg border border-neutral-200 bg-white p-6">
+      <div className="flex items-start justify-between rounded-xl border border-neutral-200 bg-white p-6">
         <div>
-          <h1 className="text-2xl font-semibold text-neutral-900">{task.task_types?.name ?? task.title}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">{task.task_types?.name ?? task.title}</h1>
           <p className="mt-1 text-sm text-neutral-500">{task.address}</p>
           <p className="mt-1 text-xs text-neutral-500">id {task.id}</p>
         </div>
@@ -72,7 +72,7 @@ export default async function AdminTaskDetailPage({ params }: { params: Promise<
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 rounded-lg border border-neutral-200 bg-white p-6 text-sm sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 rounded-xl border border-neutral-200 bg-white p-6 text-sm sm:grid-cols-4">
         <Field label="Price + tip">{formatChargeBreakdown(task.price_cents, task.tip_cents, task.currency)}</Field>
         <Field label="Platform fee">{formatCents(task.platform_fee_cents, task.currency)}</Field>
         <Field label="Doer payout">{formatCents(task.doer_payout_cents + task.tip_cents, task.currency)}</Field>
@@ -108,7 +108,7 @@ export default async function AdminTaskDetailPage({ params }: { params: Promise<
       )}
 
       {photoUrl && (
-        <div className="rounded-lg border border-neutral-200 bg-white p-4">
+        <div className="rounded-xl border border-neutral-200 bg-white p-4">
           <p className="mb-2 text-sm font-medium text-neutral-700">Completion photo</p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={photoUrl} alt="Completion proof" className="max-w-md rounded-lg border border-neutral-200" />
@@ -117,7 +117,7 @@ export default async function AdminTaskDetailPage({ params }: { params: Promise<
       )}
 
       {offers.length > 0 && (
-        <div className="rounded-lg border border-neutral-200 bg-white p-6">
+        <div className="rounded-xl border border-neutral-200 bg-white p-6">
           <h2 className="mb-3 text-sm font-semibold text-neutral-700">Offers and counter-offers</h2>
           <table className="w-full text-left text-sm">
             <thead className="text-xs text-neutral-500">
@@ -151,13 +151,13 @@ export default async function AdminTaskDetailPage({ params }: { params: Promise<
         </div>
       )}
 
-      <div className="rounded-lg border border-neutral-200 bg-white p-6">
+      <div className="rounded-xl border border-neutral-200 bg-white p-6">
         <h2 className="mb-3 text-sm font-semibold text-neutral-700">Admin actions</h2>
         <AdminTaskActions taskId={task.id} status={task.status} hasDoer={!!task.doer_id} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-lg border border-neutral-200 bg-white p-6">
+        <div className="rounded-xl border border-neutral-200 bg-white p-6">
           <h2 className="mb-3 text-sm font-semibold text-neutral-700">Status history</h2>
           <ol className="space-y-3 border-l border-neutral-200 pl-4">
             {((history as TaskStatusHistoryRow[]) ?? []).map((h) => (
@@ -173,7 +173,7 @@ export default async function AdminTaskDetailPage({ params }: { params: Promise<
           </ol>
         </div>
 
-        <div className="rounded-lg border border-neutral-200 bg-white p-6">
+        <div className="rounded-xl border border-neutral-200 bg-white p-6">
           <h2 className="mb-3 text-sm font-semibold text-neutral-700">Message thread (read-only)</h2>
           <div className="max-h-96 space-y-3 overflow-y-auto">
             {((messages as MessageRow[]) ?? []).map((m) => (

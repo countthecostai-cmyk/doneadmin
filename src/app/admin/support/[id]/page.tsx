@@ -60,7 +60,7 @@ export default async function AdminSupportTicketPage({ params }: { params: Promi
           / {CATEGORY_LABELS[ticket.category]}
         </p>
         <div className="mt-1 flex items-start justify-between gap-4">
-          <h1 className="text-2xl font-semibold text-neutral-900">{ticket.subject}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">{ticket.subject}</h1>
           <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium ${STATUS_TONE[ticket.status]}`}>
             {STATUS_LABELS[ticket.status]}
           </span>
@@ -97,7 +97,7 @@ export default async function AdminSupportTicketPage({ params }: { params: Promi
 
       <ul className="space-y-3">
         {messages.length === 0 && (
-          <p className="rounded-lg border border-neutral-200 bg-white p-4 text-sm text-neutral-500">
+          <p className="rounded-xl border border-neutral-200 bg-white p-4 text-sm text-neutral-500">
             No messages yet.
           </p>
         )}

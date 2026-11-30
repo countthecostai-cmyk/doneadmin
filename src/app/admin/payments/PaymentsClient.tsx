@@ -180,7 +180,7 @@ export function PaymentsClient({
 
 function Table({ children }: { children: React.ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-white">
+    <div className="overflow-x-auto rounded-xl border border-neutral-200 bg-white">
       <table className="min-w-full divide-y divide-neutral-200 text-sm">{children}</table>
     </div>
   );

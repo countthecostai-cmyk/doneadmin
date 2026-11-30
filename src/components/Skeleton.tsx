@@ -18,7 +18,7 @@ export function SkeletonCircle({ className }: { className?: string }) {
 }
 
 /**
- * One row inside a `divide-y rounded-lg border border-neutral-200 bg-white`
+ * One row inside a `divide-y rounded-xl border border-neutral-200 bg-white`
  * list — matches the task/job/ticket list rows used across every dashboard,
  * pool, and history page.
  */
@@ -41,7 +41,7 @@ export function SkeletonListRow() {
 export function SkeletonList({ rows = 3 }: { rows?: number }) {
   return (
     <div
-      className="divide-y divide-neutral-200 overflow-hidden rounded-lg border border-neutral-200 bg-white"
+      className="divide-y divide-neutral-200 overflow-hidden rounded-xl border border-neutral-200 bg-white"
       aria-hidden="true"
     >
       {Array.from({ length: rows }).map((_, i) => (
@@ -108,7 +108,7 @@ export function SkeletonField({ labelWidth = "w-24" }: { labelWidth?: string }) 
 export function SkeletonCard({ className }: { className?: string }) {
   return (
     <div
-      className={cx("rounded-lg border border-neutral-200 bg-white p-6", className)}
+      className={cx("rounded-xl border border-neutral-200 bg-white p-6", className)}
       aria-hidden="true"
     >
       <SkeletonLines count={2} />
@@ -119,7 +119,7 @@ export function SkeletonCard({ className }: { className?: string }) {
 /** A data-table placeholder matching the receipts/admin table shell. */
 export function SkeletonTable({ rows = 5, cols = 5 }: { rows?: number; cols?: number }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-white" aria-hidden="true">
+    <div className="overflow-x-auto rounded-xl border border-neutral-200 bg-white" aria-hidden="true">
       <table className="w-full min-w-[640px] text-sm">
         <thead className="border-b border-neutral-200 bg-neutral-50">
           <tr>

@@ -20,19 +20,19 @@ export default async function AdminDisputesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-neutral-900">Open disputes</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">Open disputes</h1>
         <p className="mt-1 text-sm text-neutral-500">
           Release pays the Doer, refund returns the Requester&apos;s money, cancel closes the task with neither.
         </p>
       </div>
       <ul className="space-y-4">
         {rows.length === 0 && (
-          <p className="rounded-lg border border-neutral-200 bg-white p-4 text-sm text-neutral-500">
+          <p className="rounded-xl border border-neutral-200 bg-white p-4 text-sm text-neutral-500">
             No open disputes.
           </p>
         )}
         {rows.map((row) => (
-          <li key={row.id} className="rounded-lg border border-neutral-200 bg-white p-4">
+          <li key={row.id} className="rounded-xl border border-neutral-200 bg-white p-4">
             <p className="font-medium text-neutral-900">{row.tasks?.title ?? row.task_id}</p>
             <p className="mt-1 text-sm text-neutral-600">{row.reason}</p>
             <div className="mt-3 flex flex-wrap gap-2">

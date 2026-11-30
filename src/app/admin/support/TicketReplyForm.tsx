@@ -10,7 +10,7 @@ export function TicketReplyForm({ ticketId }: { ticketId: string }) {
   const [state, formAction, pending] = useActionState(boundAction, undefined);
 
   return (
-    <form action={formAction} className="space-y-3 rounded-lg border border-neutral-200 bg-white p-4">
+    <form action={formAction} className="space-y-3 rounded-xl border border-neutral-200 bg-white p-4">
       <div>
         <label htmlFor="body" className="mb-1 block text-sm font-medium text-neutral-900">
           {isInternal ? "Internal note" : "Reply"}
